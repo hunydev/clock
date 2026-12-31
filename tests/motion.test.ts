@@ -69,6 +69,17 @@ describe('chain', () => {
     expect(bad).toEqual([]);
   });
 
+  it('turns the pocket wheel with the ball, and all the way round by the end', () => {
+    for (let s = 34; s < 39.3; s += 0.05) {
+      const b = m.ballAt(s);
+      const a = Math.atan2(b.y - m.WHEEL.y, b.x - m.WHEEL.x);
+      const turned = (((-Math.PI / 2 - a) % (Math.PI * 2)) + Math.PI * 2 + 1e-9) % (Math.PI * 2);
+      expect(turned / m.WHEEL.step).toBeCloseTo(m.wheelStep(s), 4);
+    }
+    expect(m.wheelStep(39.35)).toBeCloseTo(5, 6);
+    expect(m.wheelStep(59.99)).toBeCloseTo(12, 6);
+  });
+
   it('never lets a domino pass through the next one', () => {
     const { d, h, w } = m.DOMINO;
     for (let s = 16; s < 42; s += 0.02) {

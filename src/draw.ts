@@ -112,7 +112,7 @@ export function gear(c: Ctx, x: number, y: number, r: number, teeth: number, rot
   c.stroke();
   for (let i = 0; i < 4; i++) {
     const a = rot + (i * Math.PI) / 2 + 0.4;
-    disc(c, x + Math.cos(a) * r * 0.4, y + Math.sin(a) * r * 0.4, r * 0.11, darker(fill, 0.35));
+    disc(c, x + Math.cos(a) * r * 0.4, y + Math.sin(a) * r * 0.4, r * (i ? 0.11 : 0.15), i ? darker(fill, 0.35) : C.cream);
   }
   screw(c, x, y, Math.max(3, r * 0.14));
 }

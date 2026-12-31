@@ -575,16 +575,17 @@ function drawCar(c: Ctx, s: number) {
 
 function drawWheel(c: Ctx, now: Moment) {
   const w = m.WHEEL;
-  const rot = -(now.minute * 5 + m.wheelStep(now.s)) * w.step;
+  const rot = -m.wheelStep(now.s) * w.step;
   at(c, w.x, w.y, rot, () => {
     disc(c, 0, 0, w.r - 15, darker(C.yellow));
     disc(c, -1, -1.5, w.r - 18, C.yellow);
     for (let i = 0; i < 12; i++) {
       at(c, 0, 0, (i + 0.5) * w.step, () => {
-        block(c, w.r - 20, -3, 36, 6, C.cream, 3, 2);
+        // Unlike neighbours, or a turn of one pocket would look like no turn at all.
+        block(c, w.r - 20, -3.5, 36, 7, [C.red, C.cream, C.sky][i % 3], 3, 2);
       });
     }
-    for (let i = 0; i < 6; i++) disc(c, Math.cos((i * Math.PI) / 3) * 29, Math.sin((i * Math.PI) / 3) * 29, 9, darker(C.yellow, 0.35));
+    for (let i = 0; i < 6; i++) disc(c, Math.cos((i * Math.PI) / 3) * 29, Math.sin((i * Math.PI) / 3) * 29, 9, i ? darker(C.yellow, 0.35) : C.red);
   });
   screw(c, w.x, w.y, 7);
 }

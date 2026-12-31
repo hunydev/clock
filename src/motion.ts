@@ -181,11 +181,15 @@ function inFunnel(u: number): Pt & { depth: number } {
 // ---- 7. Pocket wheel ------------------------------------------------------------
 
 export const WHEEL = { x: 215, y: 634, r: 66, step: Math.PI / 6 };
-/** Notches the wheel has turned this minute (0..5), one per second from :35. */
+/**
+ * Pockets the wheel has turned this minute. The ball's weight carries it round
+ * one pocket a second, slowly enough to be seen turning; once the ball is off
+ * and clear it runs on to complete the full turn of twelve.
+ */
 export function wheelStep(s: number) {
   let k = 0;
-  for (let i = 35; i <= 39; i++) k += smooth(span(s, i - 0.08, i + 0.2));
-  return k;
+  for (let i = 35; i <= 39; i++) k += smooth(span(s, i - 0.4, i + 0.3));
+  return k + 7 * outCubic(span(s, 40.2, 44.2));
 }
 const onWheel = (k: number): Pt => {
   const a = -Math.PI / 2 - k * WHEEL.step;

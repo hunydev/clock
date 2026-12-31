@@ -3,9 +3,7 @@
   "name": "clock",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
-  // A route, not a custom domain: the host still has its (proxied) DNS record from
-  // the Netlify days, and Cloudflare refuses a custom domain while that exists.
-  "routes": [{ "pattern": "clock.huny.dev/*", "zone_name": "huny.dev" }],
+  "routes": [{ "pattern": "clock.huny.dev", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
   "assets": { "directory": "dist", "binding": "ASSETS", "run_worker_first": ["/now"] }

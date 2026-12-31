@@ -1,42 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Precision Chrono</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
-            },
-            animation: {
-              'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-              'flash': 'flash 1s infinite',
-            },
-            keyframes: {
-              flash: {
-                '0%, 100%': { opacity: '1' },
-                '50%': { opacity: '0.1' },
-              }
-            }
-          },
-        },
-      }
-    </script>
-    <style>
-      body {
-        margin: 0;
-        overflow: hidden;
-        background-color: #0f172a; /* slate-900 */
-        color: white;
-      }
-    </style>
-    <script type="module" src="/index.tsx"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>골드버그 시계</title>
+    <meta name="description" content="구슬 하나가 1분에 한 바퀴 돌며 진짜 시각을 넘기는 골드버그 장치 시계" />
+    <meta name="theme-color" content="#2f8580" />
+    <meta property="og:title" content="골드버그 시계" />
+    <meta property="og:description" content="구슬 하나가 1분에 한 바퀴 돌며 진짜 시각을 넘기는 골드버그 장치 시계" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://clock.huny.dev/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <div id="root"></div>
+    <canvas id="machine" aria-hidden="true"></canvas>
+    <time id="now"></time>
+    <nav aria-label="시계 설정">
+      <button id="sound" type="button" aria-pressed="false" aria-label="소리 켜기">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" />
+          <path class="on" d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11" />
+          <path class="off" d="m16 9.5 5 5m0-5-5 5" />
+        </svg>
+      </button>
+      <button id="full" type="button" aria-label="전체 화면">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+      </button>
+    </nav>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,20 +1,36 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# clock.huny.dev
 
-# Run and deploy your AI Studio app
+구슬 하나가 정확히 1분에 한 바퀴를 도는 골드버그 장치 시계. 구슬이 마지막에 방아쇠를 누르면 축이 돌면서 나무 조각 숫자가 다음 분으로 넘어간다.
 
-This contains everything you need to run your app locally.
+| 초 | 장치 |
+| --- | --- |
+| 0–8 | 실로폰: n초에 n번 건반을 친다 |
+| 9–15 | 지그재그 레일 |
+| 16–20 | 도미노 (구슬은 아래 홈통으로 떨어진다) |
+| 21–25 | 태엽 자동차가 풍선을 터뜨린다 |
+| 25–28 | 1t 추 → 시소 → 구슬 발사 |
+| 28–34 | 깔때기 |
+| 34–41 | 물레바퀴와 경사로 |
+| 42–55 | 후니 새가 1초에 한 번 쪼아 승강기를 한 칸씩 올린다 |
+| 56–60 | 방아쇠 접시 |
 
-View your app in AI Studio: https://ai.studio/apps/drive/1QQqFSTbZES0-bQQh320gMtYpmUgH17Pd
+정각에는 시각만큼 종을 치고 깃발과 색종이가 나온다. 저녁이 되면 방이 어두워진다.
 
-## Run Locally
+## 구조
 
-**Prerequisites:**  Node.js
+- `src/motion.ts`: 모든 움직임. 이전 프레임에 기대지 않고 **시각만으로** 위치를 계산하므로 새로고침하거나 탭이 멈췄다 돌아와도 어긋나지 않는다.
+- `src/machine.ts`, `src/draw.ts`: Canvas 2D 그리기
+- `src/time.ts`: 서버 시각(`/now`)으로 기기 시계의 오차를 보정한다. 시간대는 기기 설정을 따른다.
+- `src/sound.ts`: 합성 효과음 (기본은 꺼짐)
+- `worker/index.ts`: Cloudflare Worker. 정적 파일과 `/now`
 
+## 명령
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```sh
+npm install
+npm run dev      # 개발 서버 (/now 없이 기기 시계 사용)
+npm test
+npm run deploy   # 빌드 후 clock.huny.dev 에 배포
+```
+
+특정 순간 보기: `/?at=12:59:55`, 멈춰서 보기: `/?at=12:59:55&still`
